@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`#search` on a projection that shadows a base column raises** — the read
+  matched the projection's expression and answered the base column under the
+  same name, silently; it now raises, as a sort on such a name does (pgi#58).
+
 ## 1.4.0 (2026-11-27)
 
 - **`#explain` binds its parameters** — it spliced them into the SQL text, so

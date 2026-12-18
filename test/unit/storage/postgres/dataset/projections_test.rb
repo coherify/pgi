@@ -111,6 +111,17 @@ describe "PGI::Dataset projections" do
     end
   end
 
+  describe "as a search column" do
+    it "raises when a search-only projection name shadows a base column" do
+      shadow = Class.new do
+        extend PGI::Dataset[PG_CONN, :dataset, projections: { name: "SELECT 'shadow'" }]
+      end
+
+      _(-> { shadow.search([:name], ["shadow"]).first }).must_raise RuntimeError
+      _(repo.search([:name_upper], ["JOE"]).first["name"]).must_equal "joe" # no base column of that name: no shadow
+    end
+  end
+
   describe "composed with a join" do
     before do
       PG_CONN.exec("INSERT INTO pets (dataset_id, name) VALUES (1, 'rex')") # joe (id 1) is the fixture row
