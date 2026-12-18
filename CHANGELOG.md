@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.4.1 (2026-12-18)
+
 - **`#search` on a projection that shadows a base column raises** — the read
   matched the projection's expression and answered the base column under the
   same name, silently; it now raises, as a sort on such a name does (pgi#58).
