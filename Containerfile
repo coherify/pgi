@@ -1,4 +1,4 @@
-FROM ruby:4.0-alpine
+FROM ruby:4.1-alpine
 
 RUN apk add --no-cache build-base postgresql-dev postgresql-client
 
